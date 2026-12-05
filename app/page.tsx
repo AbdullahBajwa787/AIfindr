@@ -2,6 +2,7 @@ import Link from "next/link";
 import { ArrowRight, ArrowUpRight, Sparkles, Zap, Layers } from "lucide-react";
 import { HomeSearch } from "@/components/home-search";
 import { ToolCard } from "@/components/tool-card";
+import { TrendingSlider } from "@/components/trending-slider";
 import { tools, categories } from "@/lib/tools";
 import { Logo } from "@/components/logo";
 
@@ -14,6 +15,24 @@ export default function Home() {
     tools.find((tool) => tool.slug === "manus"),
     tools.find((tool) => tool.slug === "google-veo"),
   ].filter(Boolean) as typeof tools;
+
+  const sliderSlugs = [
+    "manus",
+    "google-veo",
+    "claude-code",
+    "cursor",
+    "perplexity",
+    "lovable",
+    "elevenlabs",
+    "suno",
+    "cline",
+    "deepseek",
+    "kimi",
+    "google-imagen",
+  ];
+  const sliderTools = sliderSlugs
+    .map((slug) => tools.find((t) => t.slug === slug))
+    .filter(Boolean) as typeof tools;
 
   return (
     <div className="relative overflow-hidden">
@@ -100,6 +119,9 @@ export default function Home() {
           </div>
         </div>
       </section>
+
+      {/* Spotlight Slider */}
+      <TrendingSlider items={sliderTools} />
 
       {/* Featured Picks Section */}
       <section className="mx-auto max-w-[1200px] px-5 md:px-8 py-12">

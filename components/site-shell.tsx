@@ -5,6 +5,7 @@ import { usePathname } from "next/navigation";
 import { ArrowUpRight, Menu, Sparkles, X, PlusCircle, Compass, Layers, Info, LifeBuoy } from "lucide-react";
 import { useState } from "react";
 import { Logo } from "@/components/logo";
+import { ScrollSmoothness } from "@/components/scroll-smoothness";
 
 const links = [
   { href: "/tools", label: "Explore Tools", icon: Compass },
@@ -19,6 +20,7 @@ export function SiteShell({ children }: { children: React.ReactNode }) {
 
   return (
     <div className="site-wrapper flex min-h-screen flex-col bg-[#f8f5ee] text-[#111318]">
+      <ScrollSmoothness />
       {/* Warm Announcement Bar */}
       <aside className="announcement flex items-center justify-center gap-2 px-4 py-2 text-xs font-medium select-none text-center flex-wrap">
         <Sparkles size={13} className="text-[#2563eb] shrink-0" />

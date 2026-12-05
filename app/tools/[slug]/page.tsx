@@ -4,6 +4,7 @@ import { ArrowLeft, ArrowUpRight, Sparkles, ShieldCheck, Tag } from "lucide-reac
 import { tools } from "@/lib/tools";
 import { BrandMark } from "@/components/brand-mark";
 import { ToolCard } from "@/components/tool-card";
+import { ShareToolButton } from "@/components/share-tool-button";
 
 export function generateStaticParams() {
   return tools.map((tool) => ({ slug: tool.slug }));
@@ -68,8 +69,9 @@ export default async function ToolDetailPage({ params }: { params: Promise<{ slu
               </div>
             </div>
 
-            {/* Visit Action Button */}
-            <div className="flex items-center gap-3">
+            {/* Visit Action Button + Share */}
+            <div className="flex items-center gap-2.5 flex-wrap">
+              <ShareToolButton name={tool.name} />
               <a
                 href={visitUrl}
                 target="_blank"
