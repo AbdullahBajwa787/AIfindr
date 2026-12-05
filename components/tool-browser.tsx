@@ -1,7 +1,7 @@
 "use client";
 
-import { useMemo, useState, useEffect } from "react";
-import { Search, SlidersHorizontal, X, Bookmark, Sparkles, ArrowUpDown, Filter } from "lucide-react";
+import { useMemo, useState, useEffect, useRef } from "react";
+import { Search, SlidersHorizontal, X, Bookmark, Sparkles, ArrowUpDown, ChevronLeft, ChevronRight } from "lucide-react";
 import { categories } from "@/lib/tools";
 import { useTools } from "@/lib/tools-store";
 import { ToolCard } from "@/components/tool-card";
@@ -20,6 +20,31 @@ export function ToolBrowser({
   const [sortBy, setSortBy] = useState("default");
   const [showSavedOnly, setShowSavedOnly] = useState(false);
   const [savedToolSlugs, setSavedToolSlugs] = useState<string[]>([]);
+  const sliderRef = useRef<HTMLDivElement>(null);
+  const [canSlideLeft, setCanSlideLeft] = useState(false);
+  const [canSlideRight, setCanSlideRight] = useState(true);
+
+  const updateSliderArrows = () => {
+    const el = sliderRef.current;
+    if (!el) return;
+    setCanSlideLeft(el.scrollLeft > 8);
+    setCanSlideRight(el.scrollLeft + el.clientWidth < el.scrollWidth - 8);
+  };
+
+  useEffect(() => {
+    updateSliderArrows();
+    window.addEventListener("resize", updateSliderArrows);
+    return () => window.removeEventListener("resize", updateSliderArrows);
+  }, []);
+
+  const slideCategories = (dir: "left" | "right") => {
+    const el = sliderRef.current;
+    if (!el) return;
+    el.scrollBy({
+      left: dir === "left" ? -280 : 280,
+      behavior: "smooth",
+    });
+  };
 
   // Listen to saved tools changes
   useEffect(() => {
@@ -119,14 +144,28 @@ export function ToolBrowser({
         </div>
       </div>
 
-      {/* Category Chips Bar + Saved Toggle */}
-      <div className="flex items-center justify-between flex-wrap gap-2 mb-6">
-        <div className="flex items-center gap-2 overflow-x-auto pb-2 scrollbar-none max-w-full">
+      {/* Horizontal Category Slider Bar + Saved Toggle */}
+      <div className="relative flex items-center gap-2 mb-6">
+        <button
+          type="button"
+          onClick={() => slideCategories("left")}
+          disabled={!canSlideLeft}
+          aria-label="Scroll categories left"
+          className="h-9 w-9 shrink-0 rounded-full border border-black/[0.08] bg-white flex items-center justify-center text-[#111318] shadow-sm transition-all duration-200 hover:border-[#2563eb]/40 hover:text-[#2563eb] disabled:opacity-30 disabled:cursor-not-allowed"
+        >
+          <ChevronLeft size={16} />
+        </button>
+
+        <div
+          ref={sliderRef}
+          onScroll={updateSliderArrows}
+          className="flex items-center gap-2 overflow-x-auto scroll-smooth py-1 scrollbar-none flex-1"
+        >
           {/* Saved Tools Toggle */}
           <button
             type="button"
             onClick={() => setShowSavedOnly(!showSavedOnly)}
-            className={`glossy-chip flex items-center gap-1.5 ${
+            className={`glossy-chip shrink-0 flex items-center gap-1.5 ${
               showSavedOnly ? "glossy-chip-active" : ""
             }`}
           >
@@ -143,14 +182,27 @@ export function ToolBrowser({
               <button
                 key={item}
                 type="button"
-                onClick={() => setCategory(item)}
-                className={`glossy-chip ${isActive ? "glossy-chip-active" : ""}`}
+                onClick={(e) => {
+                  setCategory(item);
+                  e.currentTarget.scrollIntoView({ behavior: "smooth", inline: "center", block: "nearest" });
+                }}
+                className={`glossy-chip shrink-0 ${isActive ? "glossy-chip-active" : ""}`}
               >
                 {item}
               </button>
             );
           })}
         </div>
+
+        <button
+          type="button"
+          onClick={() => slideCategories("right")}
+          disabled={!canSlideRight}
+          aria-label="Scroll categories right"
+          className="h-9 w-9 shrink-0 rounded-full border border-black/[0.08] bg-white flex items-center justify-center text-[#111318] shadow-sm transition-all duration-200 hover:border-[#2563eb]/40 hover:text-[#2563eb] disabled:opacity-30 disabled:cursor-not-allowed"
+        >
+          <ChevronRight size={16} />
+        </button>
       </div>
 
       {/* Results Header Status */}
