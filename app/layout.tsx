@@ -6,12 +6,12 @@ import { AnalyticsTracker } from "@/components/analytics-tracker";
 export const viewport: Viewport = {
   width: "device-width",
   initialScale: 1,
-  themeColor: "#060805",
+  themeColor: "#f8f5ee",
 };
 
 export const metadata: Metadata = {
   title: "AIFindr — Discover Curated AI Tools for Creators & Builders",
-  description: "Find your next favorite AI tool. A thoughtfully curated, high-voltage directory of 120+ AI software tools for writing, coding, images, audio, and research.",
+  description: "Find your next favorite AI tool. A thoughtfully curated directory of 200+ AI software tools for writing, coding, images, audio, and research.",
   icons: {
     icon: [
       { url: "/logo.png", type: "image/png" },
@@ -41,11 +41,11 @@ export default function RootLayout({
   children: React.ReactNode;
 }>) {
   return (
-    <html lang="en" className="dark">
+    <html lang="en">
       <head>
         <link rel="icon" href="/logo.png" />
       </head>
-      <body className="bg-[#060805] text-[#f0f5ee] selection:bg-[#a3ff12] selection:text-[#060805]">
+      <body className="bg-[#f8f5ee] text-[#111318] selection:bg-[#2563eb] selection:text-white">
         <AnalyticsTracker />
         <SiteShell>{children}</SiteShell>
       </body>

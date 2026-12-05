@@ -67,19 +67,19 @@ export function ToolBrowser({
       <div className="grid grid-cols-1 md:grid-cols-12 gap-3 mb-6">
         {/* Search input */}
         <div className="md:col-span-6 glossy-search flex items-center px-4 py-3">
-          <Search size={18} className="text-[#a3ff12] shrink-0 mr-3 stroke-[2.5]" />
+          <Search size={18} className="text-[#2563eb] shrink-0 mr-3 stroke-[2.2]" />
           <input
             type="text"
             value={query}
             onChange={(e) => setQuery(e.target.value)}
             placeholder="Search AI tools by name, features, tags..."
             aria-label="Search tools"
-            className="w-full bg-transparent text-sm text-white placeholder-[#6d7e68] outline-none font-medium"
+            className="w-full bg-transparent text-sm text-[#111318] placeholder-[#8b92a1] outline-none font-medium"
           />
           {query && (
             <button
               onClick={() => setQuery("")}
-              className="text-[#6d7e68] hover:text-[#a3ff12] p-1"
+              className="text-[#6b7280] hover:text-[#111318] p-1 transition-colors"
               aria-label="Clear search"
             >
               <X size={16} />
@@ -88,33 +88,33 @@ export function ToolBrowser({
         </div>
 
         {/* Price Filter */}
-        <div className="md:col-span-3 glossy-card flex items-center px-4 py-3">
-          <SlidersHorizontal size={16} className="text-[#a3ff12] shrink-0 mr-2.5" />
+        <div className="md:col-span-3 glossy-card flex items-center px-4 py-3 rounded-full">
+          <SlidersHorizontal size={16} className="text-[#2563eb] shrink-0 mr-2.5" />
           <select
             value={price}
             onChange={(e) => setPrice(e.target.value)}
             aria-label="Filter by price"
-            className="w-full bg-transparent text-xs text-[#dbe7d9] outline-none cursor-pointer font-semibold"
+            className="w-full bg-transparent text-xs text-[#111318] outline-none cursor-pointer font-semibold"
           >
-            <option value="Any price" className="bg-[#0c1209] text-white">All Pricing</option>
-            <option value="Free" className="bg-[#0c1209] text-white">Free / Freemium</option>
-            <option value="Paid" className="bg-[#0c1209] text-white">Paid Plans</option>
-            <option value="Check pricing" className="bg-[#0c1209] text-white">Check Pricing</option>
+            <option value="Any price" className="bg-white text-[#111318]">All Pricing</option>
+            <option value="Free" className="bg-white text-[#111318]">Free / Freemium</option>
+            <option value="Paid" className="bg-white text-[#111318]">Paid Plans</option>
+            <option value="Check pricing" className="bg-white text-[#111318]">Check Pricing</option>
           </select>
         </div>
 
         {/* Sort Dropdown */}
-        <div className="md:col-span-3 glossy-card flex items-center px-4 py-3">
-          <ArrowUpDown size={16} className="text-[#a3ff12] shrink-0 mr-2.5" />
+        <div className="md:col-span-3 glossy-card flex items-center px-4 py-3 rounded-full">
+          <ArrowUpDown size={16} className="text-[#2563eb] shrink-0 mr-2.5" />
           <select
             value={sortBy}
             onChange={(e) => setSortBy(e.target.value)}
             aria-label="Sort tools"
-            className="w-full bg-transparent text-xs text-[#dbe7d9] outline-none cursor-pointer font-semibold"
+            className="w-full bg-transparent text-xs text-[#111318] outline-none cursor-pointer font-semibold"
           >
-            <option value="default" className="bg-[#0c1209] text-white">Featured First</option>
-            <option value="name" className="bg-[#0c1209] text-white">Name (A-Z)</option>
-            <option value="price-free" className="bg-[#0c1209] text-white">Free Tools First</option>
+            <option value="default" className="bg-white text-[#111318]">Featured First</option>
+            <option value="name" className="bg-white text-[#111318]">Name (A-Z)</option>
+            <option value="price-free" className="bg-white text-[#111318]">Free Tools First</option>
           </select>
         </div>
       </div>
@@ -130,11 +130,11 @@ export function ToolBrowser({
               showSavedOnly ? "glossy-chip-active" : ""
             }`}
           >
-            <Bookmark size={13} className={showSavedOnly ? "fill-[#040603]" : "fill-none"} />
+            <Bookmark size={13} className={showSavedOnly ? "fill-white" : "fill-none"} />
             <span>Saved ({savedToolSlugs.length})</span>
           </button>
 
-          <div className="h-5 w-[1px] bg-[#22331b] mx-1 shrink-0" />
+          <div className="h-5 w-[1px] bg-black/10 mx-1 shrink-0" />
 
           {/* Categories */}
           {categories.map((item) => {
@@ -154,9 +154,9 @@ export function ToolBrowser({
       </div>
 
       {/* Results Header Status */}
-      <div className="flex items-center justify-between text-xs text-[#82937e] mb-6 px-1">
+      <div className="flex items-center justify-between text-xs text-[#525866] mb-6 px-1">
         <div className="flex items-center gap-2">
-          <span className="font-mono text-[#a3ff12] font-black text-sm">{filtered.length}</span>
+          <span className="font-mono text-[#2563eb] font-bold text-sm">{filtered.length}</span>
           <span className="font-medium">{filtered.length === 1 ? "tool matching" : "tools matching"}</span>
           {(query || category !== "All tools" || price !== "Any price" || showSavedOnly) && (
             <button
@@ -166,14 +166,14 @@ export function ToolBrowser({
                 setPrice("Any price");
                 setShowSavedOnly(false);
               }}
-              className="text-[#a3ff12] underline ml-2 font-semibold hover:opacity-80"
+              className="text-[#2563eb] underline ml-2 font-semibold hover:opacity-80"
             >
               Reset filters
             </button>
           )}
         </div>
-        <div className="flex items-center gap-1.5 text-[11px] text-[#71826d]">
-          <Sparkles size={12} className="text-[#a3ff12]" />
+        <div className="flex items-center gap-1.5 text-[11px] text-[#6b7280]">
+          <Sparkles size={12} className="text-[#2563eb]" />
           <span>Curated with craft</span>
         </div>
       </div>
@@ -187,11 +187,11 @@ export function ToolBrowser({
         </div>
       ) : (
         <div className="glossy-card text-center p-14 sm:p-20">
-          <div className="inline-flex p-4 rounded-3xl bg-[#a3ff12]/15 text-[#a3ff12] mb-5 shadow-[0_0_30px_rgba(163,255,18,0.3)]">
+          <div className="inline-flex p-4 rounded-3xl bg-blue-50 text-[#2563eb] mb-5">
             <Sparkles size={36} />
           </div>
-          <h3 className="text-xl font-extrabold text-white mb-2">No tools matched your criteria</h3>
-          <p className="text-xs sm:text-sm text-[#8c9d87] max-w-sm mx-auto mb-6">
+          <h3 className="text-xl font-extrabold text-[#111318] mb-2">No tools matched your criteria</h3>
+          <p className="text-xs sm:text-sm text-[#525866] max-w-sm mx-auto mb-6">
             Try adjusting your search terms, changing the category, or clearing your active filters.
           </p>
           <button

@@ -29,17 +29,17 @@ export default function CategoriesPage() {
   const list = categories.slice(1);
 
   return (
-    <section className="mx-auto max-w-[1200px] px-5 md:px-8 py-16">
+    <section className="mx-auto max-w-[1200px] px-5 md:px-8 py-16 animate-fade-up">
       {/* Page Heading */}
       <div className="mb-12 text-center sm:text-left">
-        <div className="inline-flex items-center gap-1.5 text-xs font-mono uppercase tracking-widest text-[#a3ff12] mb-2.5 font-bold">
-          <Layers size={13} className="text-[#a3ff12]" />
+        <div className="inline-flex items-center gap-1.5 text-xs font-mono uppercase tracking-widest text-[#2563eb] mb-2.5 font-bold">
+          <Layers size={13} className="text-[#2563eb]" />
           <span>A UNIVERSE FOR EVERY WORKFLOW</span>
         </div>
-        <h1 className="text-3xl sm:text-5xl font-black text-white tracking-tight">
+        <h1 className="text-3xl sm:text-5xl font-black text-[#111318] tracking-tight">
           Explore by Category
         </h1>
-        <p className="mt-3 text-sm sm:text-base text-[#9eb19a] max-w-xl">
+        <p className="mt-3 text-sm sm:text-base text-[#525866] max-w-xl">
           Whatever you are creating, building, or automating, discover specialized tools built specifically for your domain.
         </p>
       </div>
@@ -60,25 +60,25 @@ export default function CategoriesPage() {
             >
               <div className="relative z-10">
                 <div className="flex items-center justify-between">
-                  <span className="flex h-12 w-12 items-center justify-center rounded-2xl border border-[#a3ff12]/30 bg-gradient-to-b from-[#a3ff12]/20 to-[#0e160a] text-2xl text-[#a3ff12] group-hover:border-[#a3ff12] group-hover:scale-110 shadow-[0_0_15px_rgba(163,255,18,0.2)] transition-all">
+                  <span className="flex h-12 w-12 items-center justify-center rounded-2xl border border-black/[0.07] bg-[#f8f7f3] text-2xl text-[#111318] group-hover:border-blue-200 group-hover:bg-blue-50 group-hover:text-[#2563eb] group-hover:scale-105 transition-all duration-300">
                     {detail.icon}
                   </span>
-                  <span className="rounded-full border border-[#22331b] bg-[#0c130a] px-3.5 py-1 font-mono text-[11px] font-bold text-[#8ea087] group-hover:text-[#a3ff12] group-hover:border-[#a3ff12]/50 shadow-sm transition-colors">
+                  <span className="rounded-full border border-black/[0.08] bg-[#f8f7f3] px-3.5 py-1 font-mono text-[11px] font-bold text-[#525866] group-hover:text-[#2563eb] group-hover:border-blue-200 transition-colors">
                     {count} {count === 1 ? "tool" : "tools"}
                   </span>
                 </div>
 
-                <h2 className="mt-6 text-xl font-black text-white group-hover:text-[#a3ff12] transition-colors">
+                <h2 className="mt-6 text-xl font-extrabold text-[#111318] group-hover:text-[#2563eb] transition-colors">
                   {category}
                 </h2>
-                <p className="mt-2 text-xs text-[#9eb19a] leading-relaxed">
+                <p className="mt-2 text-xs text-[#525866] leading-relaxed">
                   {detail.copy}
                 </p>
               </div>
 
-              <div className="relative z-10 mt-7 flex items-center gap-1.5 text-xs font-bold text-[#81927d] group-hover:text-[#a3ff12] transition-colors">
+              <div className="relative z-10 mt-7 flex items-center gap-1.5 text-xs font-bold text-[#6b7280] group-hover:text-[#2563eb] transition-colors">
                 <span>Browse {category}</span>
-                <ArrowUpRight size={14} className="group-hover:translate-x-1 group-hover:-translate-y-1 transition-transform stroke-[2.5]" />
+                <ArrowUpRight size={14} className="group-hover:translate-x-1 group-hover:-translate-y-1 transition-transform stroke-[2.2]" />
               </div>
             </Link>
           );
