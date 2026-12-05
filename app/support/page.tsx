@@ -88,10 +88,34 @@ export default function SupportPage() {
               Prefer writing an email? Send inquiries directly to our team and we'll reply within 24 hours.
             </p>
             <a
-              href="mailto:support@aifindr.com"
+              href="mailto:aifindrsupport@gmail.com"
               className="inline-flex items-center gap-2 text-xs font-bold font-mono text-[#2563eb] hover:underline"
             >
-              <span>support@aifindr.com</span>
+              <span>aifindrsupport@gmail.com</span>
+              <ArrowRight size={13} />
+            </a>
+          </div>
+
+          <div className="glossy-card p-6 sm:p-7 space-y-4">
+            <div className="flex items-center gap-3">
+              <div className="flex h-11 w-11 items-center justify-center rounded-2xl bg-blue-50 text-[#2563eb] border border-blue-200 font-black text-sm">
+                in
+              </div>
+              <div>
+                <h3 className="text-base font-bold text-[#111318]">Owner & Founder</h3>
+                <p className="text-xs text-[#6b7280]">Abdullah Bajwa — LinkedIn</p>
+              </div>
+            </div>
+            <p className="text-xs text-[#525866] leading-relaxed">
+              Want to connect directly for collaborations, sponsorships, or feedback? Reach out on LinkedIn.
+            </p>
+            <a
+              href="https://www.linkedin.com/in/abdullah-bajwa-dev/"
+              target="_blank"
+              rel="noopener noreferrer"
+              className="inline-flex items-center gap-2 text-xs font-bold text-[#2563eb] hover:underline"
+            >
+              <span>linkedin.com/in/abdullah-bajwa-dev</span>
               <ArrowRight size={13} />
             </a>
           </div>

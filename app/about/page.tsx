@@ -31,7 +31,7 @@ export default function AboutPage() {
             <strong className="text-[#111318] font-bold">AIFindr</strong> is designed to cut through that noise. We cut through the hype cycles and benchmark reality, maintaining a clean, fast, and thoughtful catalogue of high-signal tools.
           </p>
 
-          <div className="pt-2">
+          <div className="pt-2 flex flex-wrap items-center gap-3">
             <Link
               href="/tools"
               className="btn-glossy-primary text-xs sm:text-sm py-3.5 px-7"
@@ -39,6 +39,15 @@ export default function AboutPage() {
               <span>Explore the Directory</span>
               <ArrowUpRight size={16} className="stroke-[2.2]" />
             </Link>
+            <a
+              href="https://www.linkedin.com/in/abdullah-bajwa-dev/"
+              target="_blank"
+              rel="noopener noreferrer"
+              className="btn-glossy-secondary text-xs sm:text-sm py-3.5 px-6"
+            >
+              <span>Owner LinkedIn</span>
+              <ArrowUpRight size={15} className="stroke-[2.2]" />
+            </a>
           </div>
         </div>
 

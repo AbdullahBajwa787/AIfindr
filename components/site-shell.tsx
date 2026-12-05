@@ -165,12 +165,26 @@ export function SiteShell({ children }: { children: React.ReactNode }) {
 
             {/* Col 3: Popular Categories */}
             <div>
-              <h4 className="text-xs font-mono font-bold uppercase tracking-wider text-[#111318] mb-4">Popular Tags</h4>
+              <h4 className="text-xs font-mono font-bold uppercase tracking-wider text-[#111318] mb-4">Connect & Support</h4>
               <ul className="space-y-2.5 text-xs font-medium">
+                <li>
+                  <a href="mailto:aifindrsupport@gmail.com" className="hover:text-[#2563eb] transition-colors">
+                    aifindrsupport@gmail.com
+                  </a>
+                </li>
+                <li>
+                  <a
+                    href="https://www.linkedin.com/in/abdullah-bajwa-dev/"
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="inline-flex items-center gap-1 hover:text-[#2563eb] transition-colors"
+                  >
+                    <span>Owner LinkedIn</span>
+                    <ArrowUpRight size={12} />
+                  </a>
+                </li>
                 <li><Link href="/tools?q=Writing" className="hover:text-[#2563eb] transition-colors">AI Writing & Copy</Link></li>
-                <li><Link href="/tools?q=Image" className="hover:text-[#2563eb] transition-colors">Image Generation</Link></li>
                 <li><Link href="/tools?q=Coding" className="hover:text-[#2563eb] transition-colors">Developer & Code</Link></li>
-                <li><Link href="/tools?q=Audio" className="hover:text-[#2563eb] transition-colors">Voice & Music</Link></li>
               </ul>
             </div>
           </div>
